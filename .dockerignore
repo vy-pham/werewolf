@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+**/.turbo
+**/.expo
+apps/captions
+apps/web/e2e/screenshots
+apps/web/test-results
+.git
+docs
+infra
