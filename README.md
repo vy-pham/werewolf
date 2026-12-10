@@ -27,32 +27,36 @@ Game Ma Sói online cho **Web** và **Mobile**: voice chat theo phase, game engi
 ### Ban đêm
 
 **Sói chọn con mồi**
+
 - Bầy sói thấy nhau và thấy phiếu cắn của đồng đội (🐺 × 1).
 - Bầy sói có kênh chat và voice riêng, chỉ mở ở bước đêm của sói.
 
 **Tiên tri soi**
+
 - Tiên tri xem lại những gì đã soi.
 - Người khác không bao giờ thấy vai của ai: server chỉ gửi cho mỗi người đúng phần họ được biết.
 
-| Sói chọn mồi (điện thoại)                  | Tiên tri xem kết quả soi                      |
-| ------------------------------------------ | --------------------------------------------- |
-| ![Sói](docs/images/night-wolf.png)         | ![Tiên tri](docs/images/night-seer.png)       |
+| Sói chọn mồi (điện thoại)          | Tiên tri xem kết quả soi                |
+| ---------------------------------- | --------------------------------------- |
+| ![Sói](docs/images/night-wolf.png) | ![Tiên tri](docs/images/night-seer.png) |
 
 ### Ban ngày: thảo luận theo lượt và bỏ phiếu
 
 **Thảo luận**
+
 - Mỗi lúc chỉ có **một người nói**: đến lượt thì được bật mic và chat, nói xong bấm "Tôi nói xong".
 - Server cấp và thu quyền voice/chat theo từng lượt.
 
 **Bỏ phiếu**
+
 - Bỏ phiếu kín.
 - Phần diễn biến ghi lại ai đã chết.
 
 ![Thảo luận](docs/images/discussion.png)
 
-| Bỏ phiếu (điện thoại)              | Đang nói trên điện thoại             |
-| ---------------------------------- | ------------------------------------ |
-| ![Bỏ phiếu](docs/images/vote.png)  | ![Mobile](docs/images/mobile.png)    |
+| Bỏ phiếu (điện thoại)             | Đang nói trên điện thoại          |
+| --------------------------------- | --------------------------------- |
+| ![Bỏ phiếu](docs/images/vote.png) | ![Mobile](docs/images/mobile.png) |
 
 ### Kết thúc, báo cáo và thống kê
 
@@ -60,9 +64,9 @@ Game Ma Sói online cho **Web** và **Mobile**: voice chat theo phase, game engi
 - **Báo cáo:** báo cáo người chơi trong 24 giờ sau trận. Bằng chứng (chat, phụ đề) được sao lưu kèm báo cáo.
 - **Thống kê:** trang chủ có thống kê cá nhân (số trận, tỉ lệ thắng theo vai) và danh sách trận gần đây.
 
-| Kết quả                                 | Báo cáo người chơi                   |
-| --------------------------------------- | ------------------------------------ |
-| ![Kết quả](docs/images/game-over.png)   | ![Báo cáo](docs/images/report.png)   |
+| Kết quả                               | Báo cáo người chơi                 |
+| ------------------------------------- | ---------------------------------- |
+| ![Kết quả](docs/images/game-over.png) | ![Báo cáo](docs/images/report.png) |
 
 ![Thống kê và trận gần đây](docs/images/home-stats.png)
 
