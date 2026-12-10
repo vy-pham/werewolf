@@ -32,13 +32,18 @@ export interface GameStarter {
 export const roomChannel = (roomId: string) => `room:${roomId}`;
 export const userChannel = (userId: string) => `user:${userId}`;
 
-function mergeSettings(current: RoomSettings, patch: RoomSettingsPatch | undefined): RoomSettings {
+function mergeSettings(
+  current: RoomSettings,
+  patch: RoomSettingsPatch | undefined,
+  voiceAvailable: boolean,
+): RoomSettings {
   const result = RoomSettingsSchema.safeParse({
     roles: patch?.roles ?? current.roles,
     rules: { ...current.rules, ...patch?.rules },
     timers: { ...current.timers, ...patch?.timers },
-    voice: patch?.voice ?? current.voice,
-    captions: patch?.captions ?? current.captions,
+    // Without a voice server, voice (and captions, which listen to it) stay off whatever is asked.
+    voice: voiceAvailable && (patch?.voice ?? current.voice),
+    captions: voiceAvailable && (patch?.captions ?? current.captions),
   });
   if (!result.success) {
     throw new AppError('VALIDATION_FAILED', 'Invalid room settings', result.error.issues);
@@ -52,6 +57,7 @@ export class RoomsService {
   constructor(
     private readonly io: IO,
     private readonly presence: Presence,
+    private readonly features: { voice: boolean } = { voice: true },
   ) {}
 
   setGameStarter(games: GameStarter) {
@@ -133,7 +139,7 @@ export class RoomsService {
       settings?: RoomSettingsPatch;
     },
   ): Promise<RoomView> {
-    const settings = mergeSettings(defaultRoomSettings(), input.settings);
+    const settings = mergeSettings(defaultRoomSettings(), input.settings, this.features.voice);
     for (let attempt = 0; attempt < 5; attempt++) {
       try {
         const room = await Room.create({
@@ -222,7 +228,7 @@ export class RoomsService {
    */
   async updateSettings(actor: Actor, roomId: string, patch: RoomSettingsPatch): Promise<RoomView> {
     const room = await this.requireHostInLobby(actor, roomId);
-    const merged = mergeSettings(room.settings, patch);
+    const merged = mergeSettings(room.settings, patch, this.features.voice);
     const $set: Record<string, unknown> = {};
     for (const key of Object.keys(patch.rules ?? {}) as (keyof RoomSettings['rules'])[]) {
       $set[`settings.rules.${key}`] = merged.rules[key];

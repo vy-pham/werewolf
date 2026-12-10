@@ -3,6 +3,7 @@ import type { PlayerView, RoomRules } from '@werewolf/shared';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../../components/ui';
+import { VOICE_ENABLED } from '../../lib/config';
 import { CaptionsBar } from '../captions/CaptionsBar';
 import { ChatPanel } from '../chat/ChatPanel';
 import { VoiceBar } from '../voice/VoiceBar';
@@ -36,8 +37,8 @@ export function GameScreen({
     <div className="mx-auto grid w-full max-w-6xl gap-4 px-4 py-4 lg:grid-cols-[1fr_340px]">
       <div className="space-y-4">
         <PhaseHeader view={view} />
-        <VoiceBar />
-        <CaptionsBar />
+        {VOICE_ENABLED && <VoiceBar />}
+        {VOICE_ENABLED && <CaptionsBar />}
         <PlayerGrid
           view={view}
           selectable={(id) => targetable(view, rules, id)}

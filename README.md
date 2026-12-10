@@ -122,18 +122,19 @@ Kiểm tra: `pnpm lint`, `pnpm typecheck`, `pnpm test`. Test của server dùng 
 
 ### Biến môi trường của server (`apps/server/.env`)
 
-| Biến                                                     | Ví dụ dev                                                                 |
-| -------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `PORT`                                                   | `4000`                                                                    |
-| `MONGO_URI`                                              | `mongodb://localhost:27017/werewolf?replicaSet=rs0&directConnection=true` |
-| `CORS_ORIGINS`                                           | `http://localhost:5173` (cách nhau bằng dấu phẩy)                         |
-| `JWT_SECRET`                                             | chuỗi ngẫu nhiên ≥ 32 ký tự                                               |
-| `LIVEKIT_URL` / `LIVEKIT_API_KEY` / `LIVEKIT_API_SECRET` | `ws://localhost:7880` / `devkey` / `secret`                               |
-| `GOOGLE_CLIENT_IDS`                                      | client ID OAuth của web, iOS, Android (cách nhau bằng dấu phẩy)           |
-| `LOG_LEVEL`                                              | `info`                                                                    |
-| `CAPTIONS_SECRET`                                        | chuỗi ≥ 16 ký tự, trùng với worker phụ đề (không đặt = tắt phụ đề)        |
+| Biến                                                     | Ví dụ dev                                                                          |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `PORT`                                                   | `4000`                                                                             |
+| `MONGO_URI`                                              | `mongodb://localhost:27017/werewolf?replicaSet=rs0&directConnection=true`          |
+| `CORS_ORIGINS`                                           | `http://localhost:5173` (cách nhau bằng dấu phẩy)                                  |
+| `JWT_SECRET`                                             | chuỗi ngẫu nhiên ≥ 32 ký tự                                                        |
+| `LIVEKIT_URL` / `LIVEKIT_API_KEY` / `LIVEKIT_API_SECRET` | `ws://localhost:7880` / `devkey` / `secret` (không đặt = tắt voice chat và phụ đề) |
+| `GOOGLE_CLIENT_IDS`                                      | client ID OAuth của web, iOS, Android (cách nhau bằng dấu phẩy)                    |
+| `LOG_LEVEL`                                              | `info`                                                                             |
+| `TRUST_PROXY`                                            | `1` khi chạy sau proxy (Render), để giới hạn tần suất theo IP thật                 |
+| `CAPTIONS_SECRET`                                        | chuỗi ≥ 16 ký tự, trùng với worker phụ đề (không đặt = tắt phụ đề)                 |
 
-Web: `VITE_API_URL` (mặc định `http://localhost:4000`). Mobile: `EXPO_PUBLIC_API_URL` (dev tự lấy IP máy đang chạy Metro).
+Web: `VITE_API_URL` (mặc định `http://localhost:4000`), `VITE_VOICE=0` để ẩn voice chat và phụ đề (bản deploy không có LiveKit). Mobile: `EXPO_PUBLIC_API_URL` (dev tự lấy IP máy đang chạy Metro).
 
 ### Phụ đề AI (`apps/captions`)
 

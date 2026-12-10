@@ -22,7 +22,7 @@ import { ReportsService } from './modules/reports/reports.service';
 import { roomsRoutes } from './modules/rooms/rooms.routes';
 import { RoomsService } from './modules/rooms/rooms.service';
 import { usersRoutes } from './modules/users/users.routes';
-import { LiveKitVoice, type VoiceProvider } from './modules/voice/voice.provider';
+import { DisabledVoice, LiveKitVoice, type VoiceProvider } from './modules/voice/voice.provider';
 import { VoiceService } from './modules/voice/voice.service';
 import { registerAuth } from './plugins/auth';
 import { registerErrorHandler } from './plugins/error-handler';
@@ -51,6 +51,7 @@ export async function buildApp({
   deps = {},
 }: BuildAppOptions) {
   const app = Fastify({
+    trustProxy: env.TRUST_PROXY,
     logger: {
       level: env.LOG_LEVEL,
       transport: env.NODE_ENV === 'development' ? { target: 'pino-pretty' } : undefined,
@@ -85,10 +86,13 @@ export async function buildApp({
   const io = createSocketServer(app, env.CORS_ORIGINS);
   useSocketAuth(io, tokens);
   const presence = new Presence();
-  const rooms = new RoomsService(io, presence);
+  const livekit =
+    env.LIVEKIT_URL && env.LIVEKIT_API_KEY && env.LIVEKIT_API_SECRET
+      ? new LiveKitVoice(env.LIVEKIT_URL, env.LIVEKIT_API_KEY, env.LIVEKIT_API_SECRET)
+      : null;
+  const voiceProvider = deps.voice ?? livekit ?? new DisabledVoice();
+  const rooms = new RoomsService(io, presence, { voice: voiceProvider.url !== '' });
   const chat = new ChatService(io, clock, rooms);
-  const voiceProvider =
-    deps.voice ?? new LiveKitVoice(env.LIVEKIT_URL, env.LIVEKIT_API_KEY, env.LIVEKIT_API_SECRET);
   const voice = new VoiceService(voiceProvider, io, app.log);
   const captions = new CaptionsService(io, clock, rooms, presence, voiceProvider);
   const games = new GamesService({
