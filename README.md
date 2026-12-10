@@ -2,6 +2,74 @@
 
 Game Ma Sói online cho **Web** và **Mobile**: voice chat theo phase, game engine tự động (không cần quản trò), phụ đề và dịch đa ngôn ngữ bằng AI.
 
+## Hình ảnh
+
+Ảnh chụp từ một ván 8 người chơi thật trên trình duyệt (chạy local bằng `pnpm dev:local`).
+
+### Vào game
+
+Đăng nhập khách chỉ cần biệt danh (hoặc Google). Giao diện tiếng Việt / tiếng Anh, tự chọn theo trình duyệt.
+
+![Trang chủ](docs/images/home.png)
+
+### Phòng chờ và cài đặt của chủ phòng
+
+- **Phòng chờ:** mã phòng 6 ký tự, link mời, danh sách người chơi (tối đa 16), trạng thái sẵn sàng, mời ra, chat sảnh và voice sảnh.
+- **Chủ phòng chỉnh luật trước khi bắt đầu:**
+  - phù thủy tự cứu, bảo vệ tự bảo vệ;
+  - đêm đầu không cắn, công khai vai khi chết, bỏ phiếu lại khi hòa;
+  - bật voice và phụ đề AI;
+  - thời gian từng phase;
+  - bộ vai tự chỉnh, gồm 10 vai.
+
+![Phòng chờ](docs/images/room.png)
+
+### Ban đêm
+
+**Sói chọn con mồi**
+
+- Bầy sói thấy nhau và thấy phiếu cắn của đồng đội (🐺 × 1).
+- Bầy sói có kênh chat và voice riêng, chỉ mở ở bước đêm của sói.
+
+**Tiên tri soi**
+
+- Tiên tri xem lại những gì đã soi.
+- Người khác không bao giờ thấy vai của ai: server chỉ gửi cho mỗi người đúng phần họ được biết.
+
+| Sói chọn mồi (điện thoại)          | Tiên tri xem kết quả soi                |
+| ---------------------------------- | --------------------------------------- |
+| ![Sói](docs/images/night-wolf.png) | ![Tiên tri](docs/images/night-seer.png) |
+
+### Ban ngày: thảo luận theo lượt và bỏ phiếu
+
+**Thảo luận**
+
+- Mỗi lúc chỉ có **một người nói**: đến lượt thì được bật mic và chat, nói xong bấm "Tôi nói xong".
+- Server cấp và thu quyền voice/chat theo từng lượt.
+
+**Bỏ phiếu**
+
+- Bỏ phiếu kín.
+- Phần diễn biến ghi lại ai đã chết.
+
+![Thảo luận](docs/images/discussion.png)
+
+| Bỏ phiếu (điện thoại)             | Đang nói trên điện thoại          |
+| --------------------------------- | --------------------------------- |
+| ![Bỏ phiếu](docs/images/vote.png) | ![Mobile](docs/images/mobile.png) |
+
+### Kết thúc, báo cáo và thống kê
+
+- **Kết quả:** công khai vai của mọi người.
+- **Báo cáo:** báo cáo người chơi trong 24 giờ sau trận. Bằng chứng (chat, phụ đề) được sao lưu kèm báo cáo.
+- **Thống kê:** trang chủ có thống kê cá nhân (số trận, tỉ lệ thắng theo vai) và danh sách trận gần đây.
+
+| Kết quả                               | Báo cáo người chơi                 |
+| ------------------------------------- | ---------------------------------- |
+| ![Kết quả](docs/images/game-over.png) | ![Báo cáo](docs/images/report.png) |
+
+![Thống kê và trận gần đây](docs/images/home-stats.png)
+
 ## Tài liệu
 
 1. [BRD](docs/01-brd.md): mục tiêu, phạm vi, release
