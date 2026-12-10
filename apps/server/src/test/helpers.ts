@@ -92,24 +92,33 @@ export interface TestServer {
   close(): Promise<void>;
 }
 
-export async function startServer(dbUri: string, clock = new FakeClock()): Promise<TestServer> {
+export async function startServer(
+  dbUri: string,
+  clock = new FakeClock(),
+  { withVoice = true }: { withVoice?: boolean } = {},
+): Promise<TestServer> {
   const scheduler = new ManualScheduler(clock);
   const voice = new FakeVoice();
+  const livekit = withVoice
+    ? {
+        LIVEKIT_URL: 'ws://localhost:7880',
+        LIVEKIT_API_KEY: 'devkey',
+        LIVEKIT_API_SECRET: 'secret',
+      }
+    : {};
   const env = loadEnv({
     NODE_ENV: 'test',
     LOG_LEVEL: 'silent',
     MONGO_URI: dbUri,
     JWT_SECRET: 'test-secret-test-secret-test-secret!!',
-    LIVEKIT_URL: 'ws://localhost:7880',
-    LIVEKIT_API_KEY: 'devkey',
-    LIVEKIT_API_SECRET: 'secret',
+    ...livekit,
     CAPTIONS_SECRET: CAPTIONS_TEST_SECRET,
     CORS_ORIGINS: 'http://localhost:5173',
   });
   const app = await buildApp({
     env,
     rateLimit: false,
-    deps: { clock, scheduler, google: fakeGoogle, voice },
+    deps: { clock, scheduler, google: fakeGoogle, voice: withVoice ? voice : undefined },
   });
   await app.listen({ port: 0, host: '127.0.0.1' });
   const address = app.server.address();

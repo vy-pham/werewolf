@@ -2,6 +2,7 @@ import { useNavigate } from '@tanstack/react-router';
 import { MIN_PLAYERS, type RoomView } from '@werewolf/shared';
 import { useTranslation } from 'react-i18next';
 import { Badge, Button, Card } from '../../components/ui';
+import { VOICE_ENABLED } from '../../lib/config';
 import { attempt } from '../../lib/errors';
 import { call } from '../../lib/socket';
 import { stopVoice } from '../../lib/voice';
@@ -64,8 +65,8 @@ export function RoomLobby({ room }: { room: RoomView }) {
           </Button>
         </Card>
 
-        <VoiceBar />
-        <CaptionsBar />
+        {VOICE_ENABLED && <VoiceBar />}
+        {VOICE_ENABLED && <CaptionsBar />}
 
         <Card>
           <h2 className="mb-3 font-semibold">

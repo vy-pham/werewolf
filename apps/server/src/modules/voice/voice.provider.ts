@@ -84,6 +84,18 @@ export class LiveKitVoice implements VoiceProvider {
   }
 }
 
+/** No SFU configured: rooms are forced to voice off, so tokens are never requested. */
+export class DisabledVoice implements VoiceProvider {
+  readonly url = '';
+  async createToken(): Promise<string> {
+    throw new Error('Voice chat is not configured');
+  }
+  async createListenerToken(): Promise<string> {
+    throw new Error('Voice chat is not configured');
+  }
+  async setPermissions() {}
+}
+
 function isNotFound(error: unknown): boolean {
   const e = error as { status?: number; code?: string; message?: string };
   return (
