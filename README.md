@@ -2,6 +2,8 @@
 
 Game Ma Sói online cho **Web** và **Mobile**: voice chat theo phase, game engine tự động (không cần quản trò), phụ đề và dịch đa ngôn ngữ bằng AI.
 
+**Chơi thử:** https://werewolf-online-theta.vercel.app (cần ít nhất 6 người; bản demo tắt voice chat và phụ đề AI; server gói Free nên lần mở đầu có thể chờ khoảng 1 phút).
+
 ## Hình ảnh
 
 Ảnh chụp từ một ván 8 người chơi thật trên trình duyệt (chạy local bằng `pnpm dev:local`).
@@ -182,4 +184,5 @@ Chỉ cần build lại APK khi thêm hoặc đổi module native; đổi code J
 - ✅ M5: app mobile (Expo) ngang bằng web: đăng nhập khách, sảnh, phòng, màn chơi, chat, voice LiveKit native; logic client dùng chung qua `packages/client-core`; test Playwright cho host dùng app mobile chơi cùng 5 người web. Voice trên điện thoại thật cần bản dev build (xem phần trên)
 - ✅ M6: phụ đề AI + dịch vi↔en: worker Python (faster-whisper + NLLB), server quyết định ai đọc được phụ đề theo đúng quyền nghe voice (sói chỉ sói đọc), transcript lưu 24 giờ, thanh CC trên web + mobile. Đã test e2e với LiveKit thật. Chưa có: dịch chat chữ
 - ✅ M7 (phần code): 4 vai mới (Cupid + phe cặp đôi, Sói đầu đàn, Kẻ ngốc, Già làng), báo cáo người chơi trong 24 giờ kèm bằng chứng, thống kê cá nhân, trên web + mobile. Test Playwright: 6 trình duyệt chơi với bộ vai mới, báo cáo và xem thống kê
-- ⏭️ Beta thật: đạt tiêu chí BRD §8 (20 trận beta, 12 người web + mobile, voice ổn định); deploy production
+- ✅ Deploy demo: web trên Vercel, server trên Render (Singapore), MongoDB Atlas; voice chat và phụ đề tắt (`VITE_VOICE=0`, không đặt biến LiveKit)
+- ⏭️ Beta thật: đạt tiêu chí BRD §8 (20 trận beta, 12 người web + mobile, voice ổn định); bật voice với LiveKit Cloud
